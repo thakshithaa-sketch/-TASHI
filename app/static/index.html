@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131d">
+  <title>TASHI — Your personal command centre</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="splash" id="splash" aria-label="TASHI loading">
+    <div class="splash-mark">T</div>
+    <div class="splash-name">TASHI</div>
+    <div class="splash-caption">BUILD YOUR NEXT LEVEL</div>
+  </div>
+
+  <div class="app-shell" id="app">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">T</span>
+        <span><strong>TASHI</strong><small>PERSONAL COMMAND CENTRE</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-item active" href="#"><span>◈</span> Overview</a>
+        <a class="nav-item" href="#learning"><span>▤</span> Learning</a>
+        <a class="nav-item" href="#academics"><span>▦</span> Academics</a>
+        <a class="nav-item" href="#engineering"><span>⌘</span> Engineering</a>
+        <a class="nav-item" href="#gate"><span>◎</span> GATE & Aptitude</a>
+        <a class="nav-item" href="#career"><span>↗</span> Career</a>
+        <a class="nav-item" href="#analytics"><span>▥</span> Analytics</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="system-status"><span class="status-dot"></span><span id="api-status">Checking TASHI core…</span></div>
+        <div class="version">FOUNDATION BUILD · 0.1.0</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">YOUR PERSONAL OPERATING SYSTEM</div>
+          <h1>Command centre<span class="accent">.</span></h1>
+        </div>
+        <div class="top-actions">
+          <span class="semester-chip">SEMESTER IV · 2026–27</span>
+          <button class="avatar" title="Profile">T</button>
+        </div>
+      </header>
+
+      <section class="welcome-panel">
+        <div class="welcome-copy">
+          <div class="eyebrow">THE MISSION CONTINUES</div>
+          <h2>Progress, not perfection.</h2>
+          <p>Your plans should adapt to your real life. TASHI is being built to help you learn deeply, build real engineering skills and stay accountable — without pretending every day is the same.</p>
+          <div class="welcome-actions">
+            <a class="primary-button" href="#setup">Continue setup <span>→</span></a>
+            <span class="quiet-note">Your workspace. Your pace. Your standards.</span>
+          </div>
+        </div>
+        <div class="orb-wrap" aria-hidden="true">
+          <div class="orb-ring ring-one"></div>
+          <div class="orb-ring ring-two"></div>
+          <div class="orb">T</div>
+          <span class="orb-label">ADAPTIVE INTELLIGENCE</span>
+        </div>
+      </section>
+
+      <section class="section-heading">
+        <div><div class="eyebrow">LIVE WORKSPACE</div><h2>Your focus areas</h2></div>
+        <span class="muted">Modules will become active as we build them</span>
+      </section>
+
+      <section class="module-grid">
+        <article class="module-card" id="learning">
+          <div class="module-icon violet">▤</div><div class="card-kicker">01 / LEARNING</div>
+          <h3>Learn to understand.<br>Practice to master.</h3>
+          <p>Topic-by-topic lessons, independent problem solving and mastery tracking.</p>
+          <span class="module-state">PLANNED MODULE</span>
+        </article>
+        <article class="module-card" id="academics">
+          <div class="module-icon blue">▦</div><div class="card-kicker">02 / ACADEMICS</div>
+          <h3>Your semester.<br>As it actually happens.</h3>
+          <p>Editable syllabus, changing timetable, calendar versions and real classroom coverage.</p>
+          <span class="module-state">PLANNED MODULE</span>
+        </article>
+        <article class="module-card" id="engineering">
+          <div class="module-icon gold">⌘</div><div class="card-kicker">03 / ENGINEERING</div>
+          <h3>Become the engineer<br>who can build it.</h3>
+          <p>DSA, development, projects, debugging, testing and software design.</p>
+          <span class="module-state">PLANNED MODULE</span>
+        </article>
+        <article class="module-card" id="gate">
+          <div class="module-icon green">◎</div><div class="card-kicker">04 / GATE & APTITUDE</div>
+          <h3>Prepare with<br>a measurable strategy.</h3>
+          <p>Topic coverage, practice questions, previous-year questions and mock analysis.</p>
+          <span class="module-state">PLANNED MODULE</span>
+        </article>
+        <article class="module-card" id="career">
+          <div class="module-icon pink">↗</div><div class="card-kicker">05 / CAREER</div>
+          <h3>Turn skills into<br>opportunities.</h3>
+          <p>Portfolio projects, GitHub, internships, resume and interview readiness.</p>
+          <span class="module-state">PLANNED MODULE</span>
+        </article>
+        <article class="module-card" id="analytics">
+          <div class="module-icon cyan">▥</div><div class="card-kicker">06 / ANALYTICS</div>
+          <h3>Evidence over<br>empty percentages.</h3>
+          <p>Track consistency, focus patterns, topic mastery and long-term progress.</p>
+          <span class="module-state">PLANNED MODULE</span>
+        </article>
+      </section>
+
+      <section class="bottom-grid" id="setup">
+        <article class="panel">
+          <div class="eyebrow">FIRST MILESTONE</div>
+          <h2>Build the foundation</h2>
+          <p class="panel-intro">We'll complete these in order. Nothing here assumes your timetable or academic calendar will stay unchanged.</p>
+          <div class="milestone-list">
+            <div class="milestone"><span class="milestone-number">01</span><div><strong>Project setup & Git</strong><small>Create the local project and connect version control.</small></div><span class="milestone-tag current">START HERE</span></div>
+            <div class="milestone"><span class="milestone-number">02</span><div><strong>Backend foundation</strong><small>FastAPI routes and the TASHI service layer.</small></div><span class="milestone-tag">UP NEXT</span></div>
+            <div class="milestone"><span class="milestone-number">03</span><div><strong>Database foundation</strong><small>Store editable academic data and its versions.</small></div><span class="milestone-tag">PLANNED</span></div>
+            <div class="milestone"><span class="milestone-number">04</span><div><strong>Adaptive planning</strong><small>Flexible availability, energy and topic-based sessions.</small></div><span class="milestone-tag">PLANNED</span></div>
+          </div>
+        </article>
+        <article class="panel assistant-panel">
+          <div class="assistant-top"><div class="assistant-icon">T</div><div><div class="eyebrow">TASHI CORE</div><strong>One step at a time.</strong></div><span class="online-pill">FOUNDATION</span></div>
+          <p>I'm not going to give you a fake productivity score. First, we'll build the system that can collect real information and help you make better decisions.</p>
+          <div class="assistant-prompt">“Let's make something you can explain, maintain and be proud to put on GitHub.”</div>
+          <button class="outline-button" id="check-api">Check backend connection ↗</button>
+          <div class="api-result" id="api-result" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <footer> TASHI <span>·</span> BUILT WITH INTENTION <span>·</span> FOUNDATION BUILD 0.1.0</footer>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
