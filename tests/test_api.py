@@ -1,9 +1,11 @@
+from unittest.mock import Mock
+
 
 from fastapi import Query
 from fastapi.testclient import TestClient
 
 from app.main import app
-
+from app.db.session import get_db
 client = TestClient(app)
 
 error_client = TestClient(app, raise_server_exceptions=False)
@@ -69,3 +71,21 @@ def test_internal_server_error():
 
     assert data["error"]["code"] == 500
     assert data["error"]["message"] == "An unexpected error occurred."
+
+def test_database_health_endpoint():
+    fake_db = Mock()
+
+    app.dependency_overrides[get_db] = lambda: fake_db
+
+    try:
+        response = client.get("/api/db-health")
+    finally:
+        app.dependency_overrides.pop(get_db, None)
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["database"] == "tashi_db"
+    assert data["status"] == "connected"
+    assert fake_db.execute.called

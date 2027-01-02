@@ -3,7 +3,7 @@ import logging
 import time
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from starlette.exceptions import HTTPException
 
 from fastapi.exceptions import RequestValidationError
@@ -13,6 +13,10 @@ from fastapi.staticfiles import StaticFiles
 from app.core.config import settings
 from app.core.logging import setup_logging
 
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+from app.db.session import get_db
 
 # Initialise logging
 setup_logging()
@@ -125,6 +129,16 @@ def health():
         "message": "TASHI's foundation is online.",
     }
 
+# Database health check endpoint
+@app.get("/api/db-health")
+def database_health(db: Session = Depends(get_db)):
+    db.execute(text("SELECT 1"))
+
+    return {
+        "database": settings.db_name,
+        "status": "connected",
+        "message": "TASHI successfully connected to MySQL.",
+    }
 
 # Dashboard endpoint
 @app.get("/")
